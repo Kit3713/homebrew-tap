@@ -1,10 +1,16 @@
 # AgentMeter for Homebrew
 
 [AgentMeter](https://github.com/Kit3713/AgentMeter) helps you track AI usage,
-quotas and resource use. Choose the command for your computer. Each command
-selects one package in this third-party tap. Review the
-[cask](Casks/agentmeter.rb) or [formula](Formula/agentmeter-cli.rb) before
-installing.
+quotas and resource use. Choose one package for each computer. Homebrew
+adds this project-maintained tap when you use the full package name.
+
+| Computer | Install | Package |
+| --- | --- | --- |
+| Apple silicon Mac | `brew install --cask kit3713/tap/agentmeter` | [App and CLI](Casks/agentmeter.rb) |
+| Linux x86-64 desktop | `brew install --formula kit3713/tap/agentmeter-desktop` | [App and CLI](Formula/agentmeter-desktop.rb) |
+| Linux x86-64 server | `brew install --formula kit3713/tap/agentmeter-cli` | [CLI only](Formula/agentmeter-cli.rb) |
+
+See the [download page](https://kit3713.github.io/AgentMeter/#download) for Windows and direct downloads.
 
 ## Before installing
 
@@ -51,6 +57,27 @@ leaves any existing link alone. Check **Diagnostics** and `type -a agentmeter`
 after switching copies. Verify any status line, plugin or login item still
 points to the intended installation.
 
+## Linux desktop
+
+Use x86-64 Linux compatible with Ubuntu 24.04, with X11 or XWayland,
+desktop graphics libraries and `libxcb-cursor0`. Homebrew extracts the
+verified AppImage once. This installation needs no FUSE mount.
+
+```sh
+brew install --formula kit3713/tap/agentmeter-desktop
+```
+
+Run `agentmeter` to open the dashboard or `agentmeter -q` to read the CLI.
+The application menu entry lives under `$(brew --prefix)/share/applications`.
+If your desktop does not use Homebrew’s share directory, start AgentMeter
+from a terminal. Run `brew test kit3713/tap/agentmeter-desktop` to check
+the installed files and CLI.
+
+The two Linux packages provide the same command. Homebrew will reject an
+attempt to link both. To switch, first stop the running app or collector,
+uninstall the current formula and then install the other. Verify the path
+and version before restarting any service.
+
 ## Linux CLI
 
 Use x86-64 Linux compatible with the Ubuntu 24.04 release build. The
@@ -81,10 +108,9 @@ brew update
 brew upgrade --cask kit3713/tap/agentmeter
 ```
 
-On Linux replace the upgrade line with
-`brew upgrade --formula kit3713/tap/agentmeter-cli`.
-To remove a package, use `brew uninstall --cask kit3713/tap/agentmeter`
-on Mac or `brew uninstall --formula kit3713/tap/agentmeter-cli` on Linux.
+On Linux use `brew upgrade --formula kit3713/tap/agentmeter-desktop`
+or `brew upgrade --formula kit3713/tap/agentmeter-cli` for your installed package.
+To remove a package, replace `upgrade` with `uninstall` in its command.
 These definitions contain no profile cleanup. Check any separately managed
 user link or startup entry afterward.
 
@@ -92,7 +118,7 @@ user link or startup entry afterward.
 
 The package definitions pin SHA-256 digests from
 [AgentMeter releases](https://github.com/Kit3713/AgentMeter/releases).
-The Mac release uses a signed and notarized app. The Linux archive is
+The Mac release uses a signed and notarized app. Both Linux downloads are
 unsigned. A digest verifies that the bytes match the selected artifact.
 A tap can execute code with your account's permissions. See
 [Homebrew tap trust](https://docs.brew.sh/Tap-Trust) and the

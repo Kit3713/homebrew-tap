@@ -8,6 +8,8 @@ class AgentmeterCli < Formula
   depends_on arch: :x86_64
   depends_on :linux
 
+  conflicts_with "kit3713/tap/agentmeter-desktop", because: "both install the agentmeter command"
+
   def install
     libexec.install Dir["*"]
     bin.install_symlink libexec/"agentmeter"
