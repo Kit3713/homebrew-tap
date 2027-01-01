@@ -1,6 +1,6 @@
 cask "agentmeter" do
-  version "0.9.4"
-  sha256 "c809349912a26b83744c85993fdcdb69408ee173b24926ef16fd412cfafdf422"
+  version "0.9.5"
+  sha256 "9615226d2eb837c9c60fecb6992ac156cf082085043799b185909ad8b794a8de"
 
   url "https://github.com/Kit3713/AgentMeter/releases/download/v#{version}/AgentMeter-#{version}-macOS-arm64.zip"
   name "AgentMeter"
