@@ -30,6 +30,9 @@ existing links deliberately. Avoid forcing an overwrite.
 ## Mac
 
 AgentMeter requires Apple silicon and macOS 14 Sonoma or newer.
+The 0.9.7 cask includes the signed WidgetKit extension and CLI. Launch the
+app once, then choose whether to share a pinned summary in **Settings →
+Menu bar & widgets**. See [widget setup](https://github.com/Kit3713/AgentMeter/wiki/Widgets-and-menus).
 [Homebrew support](https://docs.brew.sh/Support-Tiers) for Sonoma is
 limited. The [Mac installer and ZIP](https://github.com/Kit3713/AgentMeter/releases/latest)
 are alternatives. Check both

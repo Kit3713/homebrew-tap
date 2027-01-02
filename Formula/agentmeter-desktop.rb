@@ -1,9 +1,9 @@
 class AgentmeterDesktop < Formula
   desc "Monitor AI agents and their child processes on the Linux desktop or CLI"
   homepage "https://github.com/Kit3713/AgentMeter"
-  url "https://github.com/Kit3713/AgentMeter/releases/download/v0.9.6/AgentMeter-0.9.6-Linux-x86_64.AppImage", using: :nounzip
-  version "0.9.6"
-  sha256 "da94a5f03a343f596574a66873bff30e2ae1167c216d7b32814d33960ad243a8"
+  url "https://github.com/Kit3713/AgentMeter/releases/download/v0.9.7/AgentMeter-0.9.7-Linux-x86_64.AppImage", using: :nounzip
+  version "0.9.7"
+  sha256 "7b1999c5975a433b3a5d014cd76c43572c314836fd1a1650f27cd8f0d8075f4c"
   license "MIT"
 
   depends_on arch: :x86_64
