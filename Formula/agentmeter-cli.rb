@@ -1,8 +1,8 @@
 class AgentmeterCli < Formula
   desc "Monitor AI usage, quotas and system resources from the terminal"
   homepage "https://github.com/Kit3713/AgentMeter"
-  url "https://github.com/Kit3713/AgentMeter/releases/download/v0.9.5/AgentMeter-0.9.5-Linux-x86_64-CLI.tar.gz"
-  sha256 "5d4438ff7634155de14c362b763605b1d74a45c57124ea00796cf37131c41b8d"
+  url "https://github.com/Kit3713/AgentMeter/releases/download/v0.9.6/AgentMeter-0.9.6-Linux-x86_64-CLI.tar.gz"
+  sha256 "2834b504110db21e3be6f78e13e4834b134d14a95dc4951f3d5d01fb41c7523e"
   license "MIT"
 
   depends_on arch: :x86_64
